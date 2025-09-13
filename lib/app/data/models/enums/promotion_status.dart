@@ -1,0 +1,4 @@
+enum PromotionStatus {
+  active,
+  inactive,
+}

@@ -1,0 +1,4 @@
+enum StockHistoryType {
+  checkOut,
+  stockIn,
+}

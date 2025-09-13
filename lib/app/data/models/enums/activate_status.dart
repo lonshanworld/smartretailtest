@@ -1,0 +1,4 @@
+enum ActivateStatus {
+  activated,
+  deactivated,
+}
