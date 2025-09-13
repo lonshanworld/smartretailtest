@@ -1,5 +1,6 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart';
+import 'package:myapp/app/data/models/user.dart';
 import 'package:myapp/app/data/services/api_service.dart';
 
 class AuthService extends GetxService {
@@ -7,20 +8,17 @@ class AuthService extends GetxService {
   final FlutterSecureStorage _secureStorage = const FlutterSecureStorage();
 
   static const _tokenKey = 'auth_token';
+  static const _userKey = 'user_profile';
 
-  // Observable property to track authentication status
   final RxBool isAuthenticated = false.obs;
-
-  // Token property - reactive so UI can update when it changes
   final RxnString _token = RxnString();
+  final Rxn<User> user = Rxn<User>();
 
   String? get token => _token.value;
 
-  @override
-  void onInit() {
-    super.onInit();
-    // Check for a saved token on startup to maintain the session
-    _tryAutoLogin();
+  Future<AuthService> init() async {
+    await _tryAutoLogin();
+    return this;
   }
 
   Future<void> _tryAutoLogin() async {
@@ -28,11 +26,11 @@ class AuthService extends GetxService {
     if (savedToken != null) {
       _token.value = savedToken;
       isAuthenticated.value = true;
-      // Optionally, you can also update the ApiService headers here
       _apiService.httpClient.addRequestModifier<void>((request) {
         request.headers['Authorization'] = 'Bearer $savedToken';
         return request;
       });
+      await fetchUserProfile();
     }
   }
 
@@ -46,9 +44,11 @@ class AuthService extends GetxService {
       if (response.isOk && response.body['token'] != null) {
         final newToken = response.body['token'] as String;
         await _saveToken(newToken);
+        await fetchUserProfile();
         return true;
       } else {
-        Get.snackbar('Login Failed', response.body['message'] ?? 'Invalid credentials');
+        Get.snackbar(
+            'Login Failed', response.body['message'] ?? 'Invalid credentials');
         return false;
       }
     } catch (e) {
@@ -57,19 +57,32 @@ class AuthService extends GetxService {
     }
   }
 
+  Future<void> fetchUserProfile() async {
+    try {
+      final response = await _apiService.getData('/auth/profile');
+      if (response.isOk) {
+        user.value = User.fromJson(response.body);
+        await _secureStorage.write(
+            key: _userKey, value: user.value!.toJson().toString());
+      }
+    } catch (e) {
+      Get.snackbar('Error', 'Could not fetch user profile.');
+    }
+  }
+
   Future<void> logout() async {
     await _secureStorage.delete(key: _tokenKey);
+    await _secureStorage.delete(key: _userKey);
     _token.value = null;
+    user.value = null;
     isAuthenticated.value = false;
-    // You might want to clear other user-related data as well
-    Get.offAllNamed('/login'); // Redirect to login screen
+    Get.offAllNamed('/login');
   }
 
   Future<void> _saveToken(String newToken) async {
     await _secureStorage.write(key: _tokenKey, value: newToken);
     _token.value = newToken;
     isAuthenticated.value = true;
-    // Update the ApiService to use the new token for subsequent requests
     _apiService.httpClient.addRequestModifier<void>((request) {
       request.headers['Authorization'] = 'Bearer $newToken';
       return request;

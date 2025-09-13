@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:myapp/app/modules/checkout/checkout_controller.dart';
 import 'package:myapp/app/modules/inventory/inventory_controller.dart';
 import 'package:myapp/app/routes/app_routes.dart';
 
@@ -8,6 +9,7 @@ class InventoryScreen extends GetView<InventoryController> {
 
   @override
   Widget build(BuildContext context) {
+    final checkoutController = Get.find<CheckoutController>();
     return Scaffold(
       appBar: AppBar(
         title: const Text('Inventory'),
@@ -28,7 +30,18 @@ class InventoryScreen extends GetView<InventoryController> {
             return ListTile(
               title: Text(product.name),
               subtitle: Text('SKU: ${product.sku}'),
-              trailing: Text('Qty: ${product.quantity}'),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('Qty: ${product.quantity}'),
+                  IconButton(
+                    icon: const Icon(Icons.add_shopping_cart),
+                    onPressed: () {
+                      checkoutController.addToCart(product);
+                    },
+                  ),
+                ],
+              ),
             );
           },
         );

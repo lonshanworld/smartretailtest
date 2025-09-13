@@ -1,6 +1,5 @@
 import 'package:get/get.dart';
-
-import 'promotions_controller.dart';
+import 'package:myapp/app/modules/promotions/promotions_controller.dart';
 
 class PromotionsBinding extends Bindings {
   @override

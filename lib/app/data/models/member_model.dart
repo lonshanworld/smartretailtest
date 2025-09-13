@@ -16,6 +16,9 @@ class Member {
   String? authenticationEmail;
   String? password;
   String? code;
+  String? name;
+  String? email;
+  String? role;
 
   Member({
     this.id,
@@ -30,6 +33,9 @@ class Member {
     this.authenticationEmail,
     this.password,
     this.code,
+    this.name,
+    this.email,
+    this.role,
   });
 
   factory Member.fromJson(Map<String, dynamic> json) => Member(
@@ -45,6 +51,9 @@ class Member {
         authenticationEmail: json["authenticationEmail"],
         password: json["password"],
         code: json["code"],
+        name: json["name"],
+        email: json["email"],
+        role: json["role"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -60,5 +69,8 @@ class Member {
         "authenticationEmail": authenticationEmail,
         "password": password,
         "code": code,
+        "name": name,
+        "email": email,
+        "role": role,
       };
 }

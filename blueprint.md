@@ -1,61 +1,53 @@
-# Smart Retail Flutter App Blueprint
+# POS Inventory App Blueprint
 
 ## Overview
-This document outlines the architecture, features, and development plan for the "Smart Retail" Flutter application. It serves as a living document, tracking the project's progress from initialization to completion.
 
-## Architectural Decisions
-- **Framework:** Flutter for cross-platform development (iOS, Android, Web).
-- **State Management & Routing:** GetX for reactive state management, dependency injection, and simplified navigation.
-- **Local Persistence (Offline-First):** Isar database for fast, efficient, and easy-to-use local data storage.
-- **Secure Storage:** `flutter_secure_storage` for securely persisting sensitive data like authentication tokens.
-- **API Communication:** `GetConnect` (part of the GetX ecosystem) for handling all HTTP requests.
-- **Project Structure:** A feature-driven directory structure (`lib/app/modules`) for organization and scalability.
+This document outlines the blueprint for a Point of Sale (POS) inventory management application. The application is designed to be a comprehensive solution for managing inventory, sales, staff, and promotions. It provides a user-friendly interface for cashiers and a powerful backend for administrators to manage the store's operations.
 
----
+## Features
 
-## Implemented Features (Current State)
+### 1. Inventory Management
 
-### 1. Project Foundation
-- **Core Dependencies:** `get`, `isar`, and `flutter_secure_storage` are integrated.
-- **Directory Structure:** A clean, feature-based structure is in place.
+*   **Product Catalog:** A comprehensive list of all products with details such as name, price, quantity, and category.
+*   **Add/Edit/Delete Products:** Easily add new products, update existing ones, or remove them from the catalog.
+*   **Stock Tracking:** Real-time tracking of stock levels to prevent stockouts and overstocking.
+*   **Low Stock Alerts:** Automatic notifications when stock levels for a product fall below a certain threshold.
 
-### 2. Data Layer
-- **Data Models:** All 24 data models are defined and ready for use with the Isar database.
-- **Local Database (`LocalDbService`):** Isar service is configured to manage the local database schema.
-- **API Communication (`ApiService`):** `GetConnect` service is set up for network communication.
+### 2. Point of Sale (POS)
 
-### 3. Authentication & Session Management
-- **`AuthService`:** Manages user authentication state, including secure token storage and retrieval.
-- **Splash Screen:** Directs users to the appropriate screen (Home or Login) based on their authentication status.
-- **Login UI:** A responsive login screen with a controller to handle user credentials.
+*   **Cashier Interface:** A simple and intuitive interface for cashiers to quickly process sales.
+*   **Barcode Scanning:** Support for barcode scanners to speed up the checkout process.
+*   **Receipt Generation:** Generate and print receipts for customers.
+*   **Payment Processing:** Integration with various payment gateways to accept credit/debit cards, and other forms of payment.
 
-### 4. Home Module
-- **`HomeScreen`:**
-  - Serves as the main entry point after login.
-  - Features a `BottomNavigationBar` for easy navigation between the `Dashboard`, `Inventory`, and `Reports` sections.
-- **`Dashboard` Widget:**
-  - A visually organized dashboard UI has been created as the main view of the home screen.
-  - It includes a personalized welcome message.
-  - A `GridView` displays key performance indicators (KPIs) using `StatCard` widgets (currently with placeholder data).
-  - A `ListView` shows recent application activity (currently with placeholder data).
-- **`HomeController`:** Manages the state for the `HomeScreen`, including the `BottomNavigationBar`'s selected tab.
+### 3. Staff Management
 
-### 5. App Initialization & Routing
-- **Service Initialization:** Core services are initialized on app startup.
-- **Routing:** GetX routes are defined for all major screens, with the initial route set to the splash screen.
+*   **2-Level Staff Management:** A two-level staff management system with administrators and cashiers.
+*   **User Roles and Permissions:** Assign different roles and permissions to staff members to control their access to the system.
+*   **Staff Performance Tracking:** Track the performance of each staff member, including their sales and hours worked.
 
----
+### 4. Promotions and Discounts
 
-## Next Steps
+*   **Create and Manage Promotions:** Easily create and manage promotions, such as discounts, coupons, and special offers.
+*   **Apply Promotions at Checkout:** Apply promotions automatically at checkout to give customers the best deals.
 
-1.  **Integrate Real Data into Dashboard:**
-    - Fetch the authenticated user's name from the `AuthService` and display it in the welcome message on the `Dashboard`.
-    - Connect the `StatCard` widgets on the dashboard to the `LocalDbService` to display real-time data summaries (e.g., total sales, new customers).
-    - Populate the "Recent Activity" list with actual data from the local database.
+### 5. Reporting and Analytics
 
-2.  **Implement Core Modules:**
-    - Begin full development of the `Inventory` and `Reports` modules.
-    - Each module will follow the established GetX pattern (Screen, Controller, Bindings) and provide full CRUD functionality where applicable.
+*   **Sales Reports:** Detailed reports on sales, including revenue, profit, and top-selling products.
+*   **Inventory Reports:** Reports on inventory levels, stock turnover, and other key metrics.
+*   **Staff Performance Reports:** Reports on the performance of each staff member.
 
-3.  **Data Synchronization:**
-    - Implement the background synchronization logic to push local changes to the backend and pull updates, ensuring data consistency.
+### 6. Hardware Integration
+*   **Bluetooth Printer:** Integrate with bluetooth printers to print receipts.
+*   **Barcode Scanner:** Use the device's camera to scan barcodes and QR codes.
+
+## Current Plan
+
+*   **Integrate hardware packages:**
+    *   Add `flutter_barcode_scanner` for barcode scanning.
+    *   Add `blue_thermal_printer` for printing receipts via bluetooth.
+*   **Create a Hardware module:**
+    *   Develop the UI and GetX controller for managing hardware settings, such as selecting a default printer.
+*   **Integrate hardware with the checkout process:**
+    *   Implement barcode scanning in the checkout view.
+    *   Implement receipt printing after a sale is completed.

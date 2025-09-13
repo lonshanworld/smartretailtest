@@ -12,4 +12,8 @@ class ApiService extends GetConnect {
   Future<Response> getData(String path) async => await get(path);
 
   Future<Response> postData(String path, dynamic body) async => await post(path, body);
+
+  Future<Response> putData(String path, dynamic body) async => await put(path, body);
+
+  Future<Response> deleteData(String path) async => await delete(path);
 }

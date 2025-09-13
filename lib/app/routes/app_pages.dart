@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import 'package:myapp/app/modules/checkout/bindings/checkout_binding.dart';
+import 'package:myapp/app/modules/checkout/views/checkout_view.dart';
 import 'package:myapp/app/modules/home/home_binding.dart';
 import 'package:myapp/app/modules/home/home_screen.dart';
 import 'package:myapp/app/modules/inventory/add_product_screen.dart';
@@ -7,9 +9,15 @@ import 'package:myapp/app/modules/inventory/inventory_binding.dart';
 import 'package:myapp/app/modules/inventory/inventory_screen.dart';
 import 'package:myapp/app/modules/main/main_binding.dart';
 import 'package:myapp/app/modules/main/main_screen.dart';
+import 'package:myapp/app/modules/promotions/promotions_binding.dart';
+import 'package:myapp/app/modules/promotions/promotions_page.dart';
 import 'package:myapp/app/modules/reports/reports_binding.dart';
 import 'package:myapp/app/modules/reports/reports_screen.dart';
+import 'package:myapp/app/modules/staff/staff_binding.dart';
+import 'package:myapp/app/modules/staff/staff_screen.dart';
 import 'package:myapp/app/routes/app_routes.dart';
+import 'package:myapp/app/modules/transactions/bindings/transactions_binding.dart';
+import 'package:myapp/app/modules/transactions/views/transactions_view.dart';
 
 class AppPages {
   static const INITIAL = Routes.MAIN;
@@ -39,6 +47,26 @@ class AppPages {
       name: Routes.REPORTS,
       page: () => const ReportsScreen(),
       binding: ReportsBinding(),
+    ),
+    GetPage(
+      name: Routes.PROMOTIONS,
+      page: () => const PromotionsPage(),
+      binding: PromotionsBinding(),
+    ),
+    GetPage(
+      name: Routes.CHECKOUT,
+      page: () => const CheckoutView(),
+      binding: CheckoutBinding(),
+    ),
+    GetPage(
+      name: Routes.STAFF,
+      page: () => const StaffScreen(),
+      binding: StaffBinding(),
+    ),
+    GetPage(
+      name: Routes.TRANSACTIONS,
+      page: () => const TransactionsView(),
+      binding: TransactionsBinding(),
     ),
   ];
 }

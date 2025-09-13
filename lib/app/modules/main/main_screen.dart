@@ -26,6 +26,10 @@ class MainScreen extends GetView<MainController> {
               icon: Icon(Icons.bar_chart),
               label: 'Reports',
             ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.history),
+              label: 'Transactions',
+            ),
           ],
         ),
       ),
