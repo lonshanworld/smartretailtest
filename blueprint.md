@@ -1,53 +1,40 @@
-# POS Inventory App Blueprint
+# Blueprint
 
 ## Overview
 
-This document outlines the blueprint for a Point of Sale (POS) inventory management application. The application is designed to be a comprehensive solution for managing inventory, sales, staff, and promotions. It provides a user-friendly interface for cashiers and a powerful backend for administrators to manage the store's operations.
+This document outlines the structure and implementation of a comprehensive inventory management application. The application is designed to provide a seamless and intuitive user experience for managing inventory, processing sales, and monitoring business performance.
 
-## Features
+### Style and Design
 
-### 1. Inventory Management
+The application adheres to Material Design principles, ensuring a consistent and visually appealing interface. Key design elements include:
 
-*   **Product Catalog:** A comprehensive list of all products with details such as name, price, quantity, and category.
-*   **Add/Edit/Delete Products:** Easily add new products, update existing ones, or remove them from the catalog.
-*   **Stock Tracking:** Real-time tracking of stock levels to prevent stockouts and overstocking.
-*   **Low Stock Alerts:** Automatic notifications when stock levels for a product fall below a certain threshold.
+*   **Color Palette:** A cohesive color scheme is used throughout the application to enhance brand identity and usability.
+*   **Typography:** Clear and legible fonts are employed to ensure readability and a professional look.
+*   **Iconography:** Intuitive icons are used to guide users and improve navigation.
 
-### 2. Point of Sale (POS)
+### Features
 
-*   **Cashier Interface:** A simple and intuitive interface for cashiers to quickly process sales.
-*   **Barcode Scanning:** Support for barcode scanners to speed up the checkout process.
-*   **Receipt Generation:** Generate and print receipts for customers.
-*   **Payment Processing:** Integration with various payment gateways to accept credit/debit cards, and other forms of payment.
+The application boasts a rich feature set, including:
 
-### 3. Staff Management
+*   **Inventory Management:** Users can easily add, edit, and remove products from the inventory.
+*   **Checkout System:** A streamlined checkout process allows for quick and efficient sales transactions.
+*   **Transaction History:** All sales are recorded and can be reviewed in the transaction history.
+*   **Staff Management:** The application provides tools for managing staff members and their roles.
+*   **Reporting:** Detailed reports offer insights into sales trends and inventory levels.
+*   **Promotions:** Users can create and manage promotional campaigns to drive sales.
+*   **Notifications:** A notification system keeps users informed about important events and updates.
 
-*   **2-Level Staff Management:** A two-level staff management system with administrators and cashiers.
-*   **User Roles and Permissions:** Assign different roles and permissions to staff members to control their access to the system.
-*   **Staff Performance Tracking:** Track the performance of each staff member, including their sales and hours worked.
+## Current Task
 
-### 4. Promotions and Discounts
+### Implement Notification System
 
-*   **Create and Manage Promotions:** Easily create and manage promotions, such as discounts, coupons, and special offers.
-*   **Apply Promotions at Checkout:** Apply promotions automatically at checkout to give customers the best deals.
+**Objective:** To integrate a notification system that alerts users about key events within the application.
 
-### 5. Reporting and Analytics
+**Steps:**
 
-*   **Sales Reports:** Detailed reports on sales, including revenue, profit, and top-selling products.
-*   **Inventory Reports:** Reports on inventory levels, stock turnover, and other key metrics.
-*   **Staff Performance Reports:** Reports on the performance of each staff member.
-
-### 6. Hardware Integration
-*   **Bluetooth Printer:** Integrate with bluetooth printers to print receipts.
-*   **Barcode Scanner:** Use the device's camera to scan barcodes and QR codes.
-
-## Current Plan
-
-*   **Integrate hardware packages:**
-    *   Add `flutter_barcode_scanner` for barcode scanning.
-    *   Add `blue_thermal_printer` for printing receipts via bluetooth.
-*   **Create a Hardware module:**
-    *   Develop the UI and GetX controller for managing hardware settings, such as selecting a default printer.
-*   **Integrate hardware with the checkout process:**
-    *   Implement barcode scanning in the checkout view.
-    *   Implement receipt printing after a sale is completed.
+1.  **Create Notification Model:** Define the data structure for notifications, including properties such as `id`, `title`, `body`, `isRead`, and `createdAt`.
+2.  **Develop Notification Service:** Implement a service to manage the lifecycle of notifications, including creating, reading, updating, and deleting notifications.
+3.  **Build Notification Screen:** Design and develop a user interface for displaying a list of notifications.
+4.  **Integrate with Home Screen:** Add a notification icon to the home screen that displays a badge with the number of unread notifications.
+5.  **Connect to Routes:** Wire up the notification screen to the application's routing system.
+6.  **Refine and Test:** Thoroughly test the notification system to ensure it functions as expected and is free of bugs.

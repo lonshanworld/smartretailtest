@@ -1,20 +1,17 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart';
 import 'package:myapp/app/data/models/user.dart';
-import 'package:myapp/app/data/services/api_service.dart';
+import 'package:myapp/app/data/services/database_service.dart';
+import 'package:sqflite/sqflite.dart';
 
 class AuthService extends GetxService {
-  final ApiService _apiService = Get.find<ApiService>();
+  final DatabaseService _dbService = Get.find<DatabaseService>();
   final FlutterSecureStorage _secureStorage = const FlutterSecureStorage();
 
-  static const _tokenKey = 'auth_token';
-  static const _userKey = 'user_profile';
+  static const _loggedInKey = 'is_logged_in';
 
   final RxBool isAuthenticated = false.obs;
-  final RxnString _token = RxnString();
   final Rxn<User> user = Rxn<User>();
-
-  String? get token => _token.value;
 
   Future<AuthService> init() async {
     await _tryAutoLogin();
@@ -22,33 +19,29 @@ class AuthService extends GetxService {
   }
 
   Future<void> _tryAutoLogin() async {
-    final savedToken = await _secureStorage.read(key: _tokenKey);
-    if (savedToken != null) {
-      _token.value = savedToken;
+    final isLoggedIn = await _secureStorage.read(key: _loggedInKey);
+    if (isLoggedIn == 'true') {
+      // In a real app, you might want to load user data here
       isAuthenticated.value = true;
-      _apiService.httpClient.addRequestModifier<void>((request) {
-        request.headers['Authorization'] = 'Bearer $savedToken';
-        return request;
-      });
-      await fetchUserProfile();
     }
   }
 
-  Future<bool> login(String email, String password) async {
+  Future<bool> login(String username, String password) async {
     try {
-      final response = await _apiService.postData('/auth/login', {
-        'email': email,
-        'password': password,
-      });
+      final db = await _dbService.database;
+      final List<Map<String, dynamic>> maps = await db.query(
+        'users',
+        where: 'username = ? AND password = ?',
+        whereArgs: [username, password],
+      );
 
-      if (response.isOk && response.body['token'] != null) {
-        final newToken = response.body['token'] as String;
-        await _saveToken(newToken);
-        await fetchUserProfile();
+      if (maps.isNotEmpty) {
+        user.value = User.fromJson(maps.first);
+        await _secureStorage.write(key: _loggedInKey, value: 'true');
+        isAuthenticated.value = true;
         return true;
       } else {
-        Get.snackbar(
-            'Login Failed', response.body['message'] ?? 'Invalid credentials');
+        Get.snackbar('Login Failed', 'Invalid username or password');
         return false;
       }
     } catch (e) {
@@ -57,35 +50,10 @@ class AuthService extends GetxService {
     }
   }
 
-  Future<void> fetchUserProfile() async {
-    try {
-      final response = await _apiService.getData('/auth/profile');
-      if (response.isOk) {
-        user.value = User.fromJson(response.body);
-        await _secureStorage.write(
-            key: _userKey, value: user.value!.toJson().toString());
-      }
-    } catch (e) {
-      Get.snackbar('Error', 'Could not fetch user profile.');
-    }
-  }
-
   Future<void> logout() async {
-    await _secureStorage.delete(key: _tokenKey);
-    await _secureStorage.delete(key: _userKey);
-    _token.value = null;
+    await _secureStorage.delete(key: _loggedInKey);
     user.value = null;
     isAuthenticated.value = false;
     Get.offAllNamed('/login');
-  }
-
-  Future<void> _saveToken(String newToken) async {
-    await _secureStorage.write(key: _tokenKey, value: newToken);
-    _token.value = newToken;
-    isAuthenticated.value = true;
-    _apiService.httpClient.addRequestModifier<void>((request) {
-      request.headers['Authorization'] = 'Bearer $newToken';
-      return request;
-    });
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:myapp/app/data/services/auth_service.dart';
+import 'package:myapp/app/data/services/database_service.dart';
 import 'package:myapp/app/routes/app_pages.dart';
 
 void main() {
@@ -11,6 +12,7 @@ void main() {
 
 Future<void> initServices() async {
   await Get.putAsync(() => AuthService().init());
+  await Get.putAsync(() => DatabaseService().init());
 }
 
 class MyApp extends StatelessWidget {

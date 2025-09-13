@@ -8,4 +8,6 @@ abstract class Routes {
   static const CHECKOUT = '/checkout';
   static const STAFF = '/staff';
   static const TRANSACTIONS = '/transactions';
+  static const HARDWARE = '/hardware';
+  static const NOTIFICATIONS = '/notifications';
 }

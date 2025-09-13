@@ -9,6 +9,8 @@ import 'package:myapp/app/modules/inventory/inventory_binding.dart';
 import 'package:myapp/app/modules/inventory/inventory_screen.dart';
 import 'package:myapp/app/modules/main/main_binding.dart';
 import 'package:myapp/app/modules/main/main_screen.dart';
+import 'package:myapp/app/modules/notifications/notification_binding.dart';
+import 'package:myapp/app/modules/notifications/notification_screen.dart';
 import 'package:myapp/app/modules/promotions/promotions_binding.dart';
 import 'package:myapp/app/modules/promotions/promotions_page.dart';
 import 'package:myapp/app/modules/reports/reports_binding.dart';
@@ -67,6 +69,11 @@ class AppPages {
       name: Routes.TRANSACTIONS,
       page: () => const TransactionsView(),
       binding: TransactionsBinding(),
+    ),
+    GetPage(
+      name: Routes.NOTIFICATIONS,
+      page: () => const NotificationScreen(),
+      binding: NotificationBinding(),
     ),
   ];
 }
